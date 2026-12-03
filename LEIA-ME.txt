@@ -1,0 +1,17 @@
+EVOLUTION GAMES STORE - pacote completo
+
+Arquivos: index.html/app.js/style.css (loja) | adm.html/adm.js/adm.css (painel) | config.js | worker.js + wrangler.toml (Cloudflare) | setup.mjs
+
+ATIVAR O CLOUDFLARE (uma vez, ~3 min):
+  1. Instale Node 18+ (nodejs.org)
+  2. Abra um terminal nesta pasta e rode:  node setup.mjs
+     (faz login, publica o Worker ligado ao bucket R2 "evogamestore", cria o token e grava a URL no config.js)
+  3. Publique/hospede a pasta (Cloudflare Pages, por exemplo)
+  4. Abra adm.html > botao "Token" > cole a senha. O painel mostra as conexoes em verde.
+
+SEM TERMINAL: abra adm.html > "Token" > informe a URL do Worker criado pelo painel Cloudflare
+(Workers > Create > cole worker.js; Settings > Bindings: R2 "BUCKET" = evogamestore; Secret "ADMIN_TOKEN").
+
+Enquanto nao ativar: imagens ficam no catalogo e arquivos de jogo entram por link (Drive/Mega/GitHub).
+Jogo sem arquivo aparece como "Em breve" na loja.
+Mantenha adm.html em endereco privado (ex.: Cloudflare Access).
